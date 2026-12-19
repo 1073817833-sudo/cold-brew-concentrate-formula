@@ -19,17 +19,25 @@ RECIPE = (
 )
 
 
-def main():
-    if not 1 <= len(RECIPE) <= 180:
+def check_recipe(recipe):
+    """Enforce the competition's 180-character cap before writing."""
+    if not 1 <= len(recipe) <= 180:
         raise ValueError("recipe must be 1-180 characters")
+    if not recipe.strip():
+        raise ValueError("recipe must not be only whitespace")
+    return recipe
+
+
+def main():
+    recipe = check_recipe(RECIPE)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     target = os.path.join(out_dir, "entry.txt")
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(RECIPE)
+        handle.write(recipe)
     os.chmod(target, 0o644)
-    print(RECIPE)
-    print("wrote", target, f"({len(RECIPE)} characters)")
+    print(recipe)
+    print("wrote", target, f"({len(recipe)} characters)")
 
 
 if __name__ == "__main__":
